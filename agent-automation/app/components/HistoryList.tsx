@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { filterRunsWithKnownProjects } from "@/lib/run-summary";
 import { findTargetByLabel } from "@/lib/targets";
 
 type RunSummary = {
@@ -51,17 +52,25 @@ export function HistoryList() {
     return <p role="alert" className="text-sm text-destructive">Couldn’t load run history. {error}</p>;
   }
   if (!runs) return <p className="text-sm text-muted-foreground">Loading runs…</p>;
-  if (runs.length === 0 || runs.every((r) => r.project !== null && !findTargetByLabel(r.project))) {
+  if (runs.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
         No runs yet. <Link href="/" className="font-semibold text-gold hover:underline">Upload a document</Link> to start one.
       </p>
     );
   }
+  const visibleRuns = filterRunsWithKnownProjects(runs);
+  if (visibleRuns.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        No runs to show. <Link href="/" className="font-semibold text-gold hover:underline">Upload a document</Link> to start one.
+      </p>
+    );
+  }
 
   return (
     <ul className="divide-y divide-border border-y border-border">
-      {runs.map((run) => {
+      {visibleRuns.map((run) => {
         const s = STATUS[run.status] ?? { label: run.status, tone: "text-muted-foreground" };
         const project = run.project ? findTargetByLabel(run.project) : undefined;
         return (

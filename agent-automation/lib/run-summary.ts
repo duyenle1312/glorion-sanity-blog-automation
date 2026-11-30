@@ -1,4 +1,8 @@
-import { DEFAULT_TARGET_ID, findTarget } from "@/lib/targets";
+import { DEFAULT_TARGET_ID, findTarget, findTargetByLabel } from "@/lib/targets";
+
+export function filterRunsWithKnownProjects<T extends { project: string | null }>(runs: T[]): T[] {
+  return runs.filter((run) => run.project !== null && findTargetByLabel(run.project) !== undefined);
+}
 
 /**
  * Split the "received" event detail ("file.docx → Site") into its parts.
