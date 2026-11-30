@@ -43,7 +43,7 @@ All of them use the same `blog` schema. Destinations are listed in `lib/targets.
 | Site | Project ID | Dataset | Token env var | Studio URL env var |
 |------|-----------|---------|---------------|--------------------|
 | Glorion Media | `b57pzymc` | `production` | `SANITY_API_WRITE_TOKEN` | `SANITY_STUDIO_URL` |
-| Tsvetta Website | `1r7t0jlt` | `production` | `SANITY_TSVETTA_WRITE_TOKEN` | `SANITY_TSVETTA_STUDIO_URL` |
+| Tsvetta.bg Website | `1r7t0jlt` | `production` | `SANITY_TSVETTA_WRITE_TOKEN` | `SANITY_TSVETTA_STUDIO_URL` |
 | Money Signal Podcast (other org) | `aissyerx` | `production` | `SANITY_MONEY_SIGNAL_WRITE_TOKEN` | `SANITY_MONEY_SIGNAL_STUDIO_URL` |
 
 - **A site appears in the dropdown only when both of its env vars are set.** Leave a site's vars empty to hide it.

@@ -12,8 +12,9 @@ export type SanityTarget = {
   dataset: string;
   /** Env var holding an Editor-role write token for this project. */
   tokenEnv: string;
-  /** Env var holding the Studio base URL used for "Open draft" links. */
   studioUrlEnv: string;
+  /** Public blog URL where the generated draft will eventually be published. */
+  blogUrl: string;
 };
 
 export const SANITY_TARGETS: readonly SanityTarget[] = [
@@ -24,14 +25,16 @@ export const SANITY_TARGETS: readonly SanityTarget[] = [
     dataset: "production",
     tokenEnv: "SANITY_API_WRITE_TOKEN",
     studioUrlEnv: "SANITY_STUDIO_URL",
+    blogUrl: "glorionmedia.com/blog",
   },
   {
     id: "tsvetta",
-    label: "Tsvetta Website",
+    label: "Tsvetta.bg Website",
     projectId: "1r7t0jlt",
     dataset: "production",
     tokenEnv: "SANITY_TSVETTA_WRITE_TOKEN",
     studioUrlEnv: "SANITY_TSVETTA_STUDIO_URL",
+    blogUrl: "tsvetta.bg/blog",
   },
   {
     id: "money-signal",
@@ -40,6 +43,7 @@ export const SANITY_TARGETS: readonly SanityTarget[] = [
     dataset: "production",
     tokenEnv: "SANITY_MONEY_SIGNAL_WRITE_TOKEN",
     studioUrlEnv: "SANITY_MONEY_SIGNAL_STUDIO_URL",
+    blogUrl: "moneysignalpodcast.com/blog",
   },
 ];
 
@@ -53,6 +57,15 @@ const present = (env: Record<string, string | undefined>, name: string) =>
 
 export function findTarget(id: string): SanityTarget | undefined {
   return SANITY_TARGETS.find((t) => t.id === id);
+}
+
+const TARGET_LABEL_ALIASES: Record<string, string> = {
+  "Tsvetta Website": "tsvetta",
+};
+
+export function findTargetByLabel(label: string): SanityTarget | undefined {
+  const target = SANITY_TARGETS.find((t) => t.label === label);
+  return target ?? findTarget(TARGET_LABEL_ALIASES[label] ?? "");
 }
 
 /** Server-only: targets whose token and Studio URL are both configured. */

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { findTargetByLabel } from "@/lib/targets";
 
 type RunSummary = {
   runId: string;
@@ -62,6 +63,7 @@ export function HistoryList() {
     <ul className="divide-y divide-border border-y border-border">
       {runs.map((run) => {
         const s = STATUS[run.status] ?? { label: run.status, tone: "text-muted-foreground" };
+        const project = run.project ? findTargetByLabel(run.project) : undefined;
         return (
           <li key={run.runId}>
             <Link
@@ -69,9 +71,11 @@ export function HistoryList() {
               className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-1 py-3.5 hover:bg-card"
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-gold">
-                  {run.project ?? "Unknown project"}
-                </span>
+                {project && (
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-gold">
+                    {project.label}
+                  </span>
+                )}
                 <span className="block truncate font-medium text-foreground">
                   {run.title ?? run.filename ?? run.runId.slice(0, 12)}
                 </span>

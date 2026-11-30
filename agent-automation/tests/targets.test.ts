@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { configuredTargets, findTarget, resolveTarget, SANITY_TARGETS } from "@/lib/targets";
+import { configuredTargets, findTarget, findTargetByLabel, resolveTarget, SANITY_TARGETS } from "@/lib/targets";
 
 const glorion = { SANITY_API_WRITE_TOKEN: "g-tok", SANITY_STUDIO_URL: "https://glorion.studio" };
 
@@ -7,6 +7,14 @@ describe("targets", () => {
   it("ids are unique", () => {
     const ids = SANITY_TARGETS.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("maps each project label to its blog and ignores unknown labels", () => {
+    expect(findTargetByLabel("Glorion Media")?.blogUrl).toBe("glorionmedia.com/blog");
+    expect(findTargetByLabel("Money Signal Podcast")?.blogUrl).toBe("moneysignalpodcast.com/blog");
+    expect(findTargetByLabel("Tsvetta.bg Website")?.blogUrl).toBe("tsvetta.bg/blog");
+    expect(findTargetByLabel("Tsvetta Website")?.blogUrl).toBe("tsvetta.bg/blog");
+    expect(findTargetByLabel("Unknown project")).toBeUndefined();
   });
 
   it("offers only targets with both token and studio URL", () => {

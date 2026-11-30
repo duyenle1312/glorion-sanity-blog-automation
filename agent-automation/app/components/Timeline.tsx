@@ -11,6 +11,7 @@ type Props = {
   finished: boolean
   connected: boolean
   notFound: boolean
+  blogUrl?: string
 }
 
 const STATUS_LABEL: Record<RowStatus, string> = {
@@ -119,7 +120,7 @@ function buildRows(steps: StepView[], finished: boolean): Row[] {
 }
 
 /** The live, step-by-step record of one agent run. */
-export function Timeline({steps, finished, connected, notFound}: Props) {
+export function Timeline({steps, finished, connected, notFound, blogUrl}: Props) {
   if (notFound) {
     return (
       <div className="rounded-2xl border border-border bg-card px-6 py-8">
@@ -213,8 +214,13 @@ export function Timeline({steps, finished, connected, notFound}: Props) {
             {doneEvent.title}
           </h2>
           <p className="mt-2 max-w-prose text-sm text-foreground/85">
-            Draft saved — review in Studio and publish on{' '}
-            <code className="rounded bg-black px-1 py-0.5 text-gold">glorionmedia.com/blog</code>
+            Draft saved — review in Studio
+            {blogUrl && (
+              <>
+                {' '}and publish on{' '}
+                <code className="rounded bg-black px-1 py-0.5 text-gold">{blogUrl}</code>
+              </>
+            )}
           </p>
           {doneEvent.url && (
             <a

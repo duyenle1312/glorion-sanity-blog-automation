@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useRunStream } from "@/app/hooks/useRunStream";
 import { parseReceivedDetail } from "@/lib/run-summary";
+import { findTargetByLabel } from "@/lib/targets";
 import { Timeline } from "./Timeline";
 
 /** `title` is the post title, known server-side once the run has completed. */
@@ -12,6 +13,7 @@ export function RunView({ runId, title }: { runId: string; title: string | null 
   const stream = useRunStream(runId);
   const received = stream.steps.find((s) => s.step === "received");
   const info = received?.detail ? parseReceivedDetail(received.detail) : null;
+  const blogUrl = info ? findTargetByLabel(info.project)?.blogUrl : undefined;
   const completed = stream.steps.some((s) => s.step === "done" && s.status === "done");
 
   // The run finished while we watched: re-render the server page to pick up its title.
@@ -34,7 +36,7 @@ export function RunView({ runId, title }: { runId: string; title: string | null 
           </p>
         </header>
       )}
-      <Timeline {...stream} />
+      <Timeline {...stream} blogUrl={blogUrl} />
     </div>
   );
 }
