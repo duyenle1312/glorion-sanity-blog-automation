@@ -51,7 +51,7 @@ export function HistoryList() {
     return <p role="alert" className="text-sm text-destructive">Couldn’t load run history. {error}</p>;
   }
   if (!runs) return <p className="text-sm text-muted-foreground">Loading runs…</p>;
-  if (runs.length === 0 || runs.every((r) => r.project === "Unknown project")) {
+  if (runs.length === 0 || runs.every((r) => r.project !== null && !findTargetByLabel(r.project))) {
     return (
       <p className="text-sm text-muted-foreground">
         No runs yet. <Link href="/" className="font-semibold text-gold hover:underline">Upload a document</Link> to start one.
